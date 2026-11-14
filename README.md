@@ -114,6 +114,24 @@ What a run looks like, honestly:
 6. One says yes. `/receipts` logs it, and the plan can say Profitable for the
    first time.
 
+## From plan to product
+
+Shark Tank Proof decides what is worth building. It does not build it.
+`/kill-or-build` ends with `founder/build-brief.md`: one file for a builder,
+with the claim id and label next to every fact.
+
+The verdict decides what the brief asks for. Unproven asks only for the test
+from `/prove-it`, the smallest thing a real person can pay, sign or book
+through. Profitable asks for version 1 of what a real buyer bought. Not yet
+and Incomplete ask for nothing.
+
+The brief is written to be read by
+[Proofline](https://github.com/peaknr35/Proofline), a contract-first build
+method that takes it as its intake and keeps the same four labels. It works as
+well for a person or an agency. What the build produces comes back through
+`/receipts` as `product` claims. Built is not sold: only a real buyer moves the
+verdict.
+
 ## What's new
 
 - **A signup cannot be typed into a buyer.** Found in testing: "200 signups"

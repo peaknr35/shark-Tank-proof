@@ -152,6 +152,46 @@ For anyone outside (a customer, a funder, a lender), do not send the plan or
 this page: run `/handshake`, which builds only from claims that audience
 may see and checks the result.
 
+## Step 5: the build brief (when something has to be built)
+
+The plan says kill or build. If the answer is build, the builder needs one
+file, not the whole folder. Write `founder/build-brief.md` from the template:
+
+```bash
+cp "${CLAUDE_SKILL_DIR}/build-brief.md" founder/build-brief.md
+```
+
+The verdict decides what the brief asks for. It is the first thing in the file:
+
+| verdict | what to build now |
+| --- | --- |
+| Incomplete | Nothing. Run `/burn-test` first. |
+| Not yet | Nothing for sale. Fix the failing check first. |
+| Unproven | Only the test from `/prove-it` step 1: the smallest thing a real person can pay, sign or book through. Not the product. |
+| Profitable | Version 1 of what the real buyer bought, and nothing the plan has not sold. |
+
+Fill every line from the folder, with the claim id and label next to each fact.
+Take the success line and the kill line from `launch.md` as they were logged.
+Take the words the product may say from the ledger's public gate:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/../receipts/ledger.py" gate public
+```
+
+List what the builder must not treat as fact: every `SIMULATED` or `PLANNED`
+item the build leans on, most often the price. A line the folder cannot answer
+is `NOT FOUND`, with the skill that would answer it. Do not fill it in.
+
+Skip this step if nothing is being built. Write the brief again whenever the
+verdict changes, because an old brief asks for the wrong thing.
+
+The brief is the handoff to a build method. It is written to be read by
+Proofline (https://github.com/peaknr35/Proofline), whose intake takes this file
+as it is, and it works as well for a person or an agency. When the build is
+done, what comes back goes through `/receipts`: a promise the product now
+keeps can become `MEASURED` with the test evidence, and a built product is a
+`product` claim, never a `demand` claim. Built is not sold.
+
 ## Rules
 
 - The verdict comes from `compile.py`. Never write Profitable by hand, never
@@ -167,6 +207,8 @@ may see and checks the result.
 
 ## Output
 
-`founder/summary.md`, `founder/business-plan.md`, `founder/one-pager.md`. Then give
-the user the verdict in one line, the hard truth, and the one real-world thing
-to do this week. Next: `/handshake` for the receiver who has to say yes.
+`founder/summary.md`, `founder/business-plan.md`, `founder/one-pager.md`, and
+`founder/build-brief.md` when something has to be built. Then give the user the
+verdict in one line, the hard truth, and the one real-world thing to do this
+week. Next: `/handshake` for the receiver who has to say yes, or the build
+brief to a builder.

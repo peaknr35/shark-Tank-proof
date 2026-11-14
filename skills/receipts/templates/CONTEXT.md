@@ -40,9 +40,10 @@ computed from.** MEASURED > THEY SAID IT > PLANNED > SIMULATED.
 | 08 | `/straight-talk` | `idea.md`, `offer.md` | `brand.md` | |
 | 09 | `/reality-check` | `numbers.json`, `offer.md` | `ops.md` | real quotes as claims |
 | 10 | `/prove-it` | `board.md`, `offer.md`, `evidence/` | `launch.md` | success and kill lines as claims |
-| 11 | `/kill-or-build` | every file above, `handoff/` | `summary.md`, `business-plan.md`, `one-pager.md` | the verdict |
+| 11 | `/kill-or-build` | every file above, `handoff/` | `summary.md`, `business-plan.md`, `one-pager.md`, `build-brief.md` | the verdict; `build-brief.md` for a builder |
 | 12 | `/handshake` | the ledger gate for the audience | `outputs/` | |
 | 13 | `/first-dollar` | `business-plan.md`, `me.md` | `opportunities/` | |
+| 14 | the build (outside this pack, for example Proofline) | `build-brief.md` | the product, in its own folder beside this one | what the product now does, back through `/receipts` as `product` claims (never `demand`) |
 
 The order is a default, not a rule: any stage runs on its own. If you edit a
 file a stage wrote, run that stage's next stage again so it picks up the edit.
